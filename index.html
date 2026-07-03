@@ -46,12 +46,37 @@ font-family: 'Pixelify Sans', sans-serif;">
 
     </div>
 
-    <h2 style="color:lightblue;">Welcome Cadet!</h2>
+    <!-- Welcome Window -->
+    <div id="welcome" style="
+    position: absolute;
+    top: 140px;
+    left: calc(50% - 180px);
+    width: 360px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0,0,40,0.65);
+    backdrop-filter: blur(10px);
+    border: 1px solid cyan;
+    border-radius: 14px;">
+    
+        <div id="welcomeheader" style="
+        cursor: grab;
+        user-select: none;
+        color: cyan;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 14px;">
+            Welcome Window
+        </div>
 
-    <p>
-        Welcome to Mission Possible! Explore the desktop,
-        play games, and complete astronaut challenges.
-    </p>
+        <h2 style="color:lightblue;">Welcome Cadet!</h2>
+
+        <p>
+            Welcome to Mission Possible! Explore the desktop,
+            play games, and complete astronaut challenges.
+        </p>
+
+    </div>
 
     <footer style="
     position:fixed;
@@ -66,26 +91,7 @@ font-family: 'Pixelify Sans', sans-serif;">
 
     </footer>
 
-    <script>
-
-function updateClock() {
-
-    const now = new Date();
-
-    const time = now.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
-
-    document.getElementById("clock").textContent = time;
-
-}
-
-updateClock();
-
-setInterval(updateClock, 1000);
-
-</script>
+    <script src="script.js"></script>
 
 </body>
 </html>
