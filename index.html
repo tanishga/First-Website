@@ -23,26 +23,264 @@ font-family: 'Pixelify Sans', sans-serif;">
     <div style="
     background: rgba(0,0,40,0.65);
     backdrop-filter: blur(10px);
-    height:60px;
-    width:100%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:25px;
-    box-sizing:border-box;">
+    height: 60px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    box-sizing: border-box;">
 
         <span style="
-        color:cyan;
-        font-size:28px;
-        font-weight:bold;">
+        color: cyan;
+        font-size: 28px;
+        font-weight: bold;">
             Mission Possible OS
         </span>
 
         <span id="clock" style="
-        color:white;
-        font-size:22px;">
+        color: white;
+        font-size: 22px;">
             00:00
         </span>
+    </div>
+
+    <!-- Desktop app icons -->
+    <div id="desktopApps" style="
+    padding-top: 24px;
+    padding-left: 16px;
+    position: absolute;
+    top: 60px;
+    left: 0;">
+
+        <!-- Mission Log icon -->
+        <div id="missionLogIcon" style="
+        text-align: center;
+        padding: 12px;
+        width: 100px;
+        cursor: pointer;
+        border-radius: 14px;
+        filter: drop-shadow(0 0 8px cyan);">
+
+            <div style="font-size: 52px;">📡</div>
+
+            <p style="
+            margin: 4px 0 0;
+            color: white;
+            font-size: 16px;">
+                Mission Log
+            </p>
+        </div>
+
+        <!-- Mission Control icon -->
+        <div id="missionControlIcon" style="
+        text-align: center;
+        padding: 12px;
+        width: 100px;
+        cursor: pointer;
+        border-radius: 14px;
+        filter: drop-shadow(0 0 8px cyan);">
+
+            <div style="font-size: 52px;">🛰️</div>
+
+            <p style="
+            margin: 4px 0 0;
+            color: white;
+            font-size: 16px;">
+                Mission Control
+            </p>
+        </div>
+
+    <!-- Alien Chase icon -->
+    <div id="alienChaseIcon" style="
+    text-align: center;
+    padding: 12px;
+    width: 100px;
+    cursor: pointer;
+    border-radius: 14px;
+    filter: drop-shadow(0 0 8px cyan);">
+
+    <div style="font-size: 52px;">👾</div>
+
+    <p style="
+    margin: 4px 0 0;
+    color: white;
+    font-size: 16px;">
+        Alien Chase
+    </p>
+    </div>
+    </div>
+
+    <!-- Welcome Window -->
+    <div id="welcome" style="
+    position: absolute;
+    top: 140px;
+    left: calc(50% - 180px);
+    width: 360px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0,0,40,0.65);
+    backdrop-filter: blur(10px);
+    border: 1px solid cyan;
+    border-radius: 14px;">
+
+        <div id="welcomeheader" style="
+        cursor: grab;
+        user-select: none;
+        color: cyan;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 14px;">
+            Welcome Window
+        </div>
+
+        <h2 style="color: lightblue;">Welcome Cadet!</h2>
+
+        <p>
+            Welcome to Mission Possible! Explore the desktop,
+            play games, and complete astronaut challenges.
+        </p>
+    </div>
+
+    <!-- Mission Log Window -->
+    <div id="missionLogWindow" style="
+    display: none;
+    position: absolute;
+    top: 180px;
+    left: calc(50% - 210px);
+    width: 420px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0,0,40,0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid cyan;
+    border-radius: 14px;">
+
+        <div id="missionLogHeader" style="
+        display: flex;
+        justify-content: space-between;
+        cursor: grab;
+        user-select: none;
+        color: cyan;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 14px;">
+
+            <span>📡 Mission Log</span>
+
+            <button id="missionLogClose" style="
+            background: transparent;
+            color: cyan;
+            border: 1px solid cyan;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+            font-size: 18px;">×</button>
+        </div>
+
+        <p style="margin: 0 0 10px;">
+            <strong>Mission status:</strong> Active
+        </p>
+
+        <p style="margin: 0;">
+            Cadet has entered Mission Possible OS.
+            Explore the desktop and complete challenges.
+        </p>
+    </div>
+
+    <!-- Mission Control Window -->
+    <div id="missionControlWindow" style="
+    display: none;
+    position: absolute;
+    top: 220px;
+    left: calc(50% - 180px);
+    width: 360px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0,0,40,0.78);
+    backdrop-filter: blur(10px);
+    border: 1px solid cyan;
+    border-radius: 14px;">
+
+        <div id="missionControlHeader" style="
+        display: flex;
+        justify-content: space-between;
+        cursor: grab;
+        user-select: none;
+        color: cyan;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 14px;">
+
+            <span>🛰️ Mission Control</span>
+
+            <button id="missionControlClose" style="
+            background: transparent;
+            color: cyan;
+            border: 1px solid cyan;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+            font-size: 18px;">×</button>
+        </div>
+
+        <p style="margin: 0 0 10px;">
+            <strong>System status:</strong> Online
+        </p>
+
+        <p style="margin: 0;">
+            Navigation, communications, and astronaut support systems are ready.
+        </p>
+    </div>
+
+    <!-- Alien Chase Window -->
+
+    <div id="alienChaseWindow" style="
+    display: none;
+    position: absolute;
+    top: 160px;
+    left: calc(50% - 210px);
+    padding: 20px;
+    width: 420px;
+    box-sizing: border-box;
+    background: rgba(0,0,40,0.78);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+    border: 1px solid cyan;">
+
+    <div style="
+    display: flex;
+    justify-content: space-between;
+    cursor: grab;
+    user-select: none;
+    color: cyan;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 14px;">
+
+    <span>👾 Alien Chase</span>
+
+    <button id="alienChaseClose" style="
+    background: transparent;
+    color: cyan;
+    border: 1px solid cyan;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;">x</button>
+    </div>
+
+    <p>Catch the alien before it escapes!</p>
+
+    <div id="alien" style="
+    font-size: 60px;
+    cursor: pointer;
+    margin: 30px 0;">👾</div>
+
+    <p id="alienScore">Score: 0</p>
 
     </div>
 
@@ -79,19 +317,22 @@ font-family: 'Pixelify Sans', sans-serif;">
     </div>
 
     <footer style="
-    position:fixed;
-    bottom:20px;
-    width:100%;
-    text-align:center;">
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;">
 
         <a href="https://www.nasa.gov/"
-        style="color:cyan;font-size:20px;">
+        style="color: cyan; font-size: 20px;">
             Explore NASA
         </a>
-
     </footer>
 
+<<<<<<< HEAD
     <script src="script.js"></script>
+=======
+>>>>>>> 656e302 (Add Mission Control and Alien Chase window)
 
+    <script src="script.js"></script>
 </body>
 </html>
