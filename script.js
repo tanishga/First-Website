@@ -1,146 +1,176 @@
-function updateClock() {
+// ===============================
+// Clock
+// ===============================
 
+function updateClock() {
     const now = new Date();
 
-    const time = now.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit"
-    });
-
-    document.getElementById("clock").textContent = time;
-
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
 }
 
 updateClock();
-
 setInterval(updateClock, 1000);
 
-dragElement(document.getElementById("welcome"));
+// ===============================
+// Welcome Window Drag
+// ===============================
 
-function dragElement(element) {
-<<<<<<< HEAD
-    const header = document.getElementById("welcomeheader");
+dragElement(
+    document.getElementById("welcome"),
+    document.getElementById("welcomeheader")
+);
 
-    let startX = 0;
-    let startY = 0;
+function dragElement(element, header) {
+
+    if (!element || !header) return;
+
+    let x = 0;
+    let y = 0;
     let mouseX = 0;
     let mouseY = 0;
 
     header.onmousedown = startDrag;
 
-    function startDrag(event) {
-        event.preventDefault();
+    function startDrag(e) {
 
-        startX = mouseX - event.clientX;
-        startY = mouseY - event.clientY;
+        e.preventDefault();
 
-        mouseX = event.clientX;
-        mouseY = event.clientY;
+        mouseX = e.clientX;
+        mouseY = e.clientY;
 
         document.onmouseup = stopDrag;
         document.onmousemove = drag;
     }
 
-    function drag(event) {
-        event.preventDefault();
+    function drag(e) {
 
-        startX = mouseX - event.clientX;
-        startY = mouseY - event.clientY;
+        e.preventDefault();
 
-        mouseX = event.clientX;
-        mouseY = event.clientY;
+        x = mouseX - e.clientX;
+        y = mouseY - e.clientY;
 
-        element.style.top = (element.offsetTop - startY) + "px";
-        element.style.left = (element.offsetLeft - startX) + "px";
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        element.style.top = (element.offsetTop - y) + "px";
+        element.style.left = (element.offsetLeft - x) + "px";
     }
 
     function stopDrag() {
+
         document.onmouseup = null;
         document.onmousemove = null;
+
     }
 }
-=======
-    const header= element.querySelector("div");
 
-    let startX= 0;
-    let startY= 0;
-    let mouseX= 0;
-    let mouseY= 0;
+// ===============================
+// Helper Functions
+// ===============================
 
-    header.onmousedown= startDrag;
+function openWindow(iconId, windowId) {
 
-    function startDrag(event) {
-        event.preventDefault()
+    const icon = document.getElementById(iconId);
+    const win = document.getElementById(windowId);
 
-        startX= mouseX - event.clientX
-        startY= mouseY - event.clientY
+    if (!icon || !win) return;
 
-        mouseX= event.clientX;
-        mouseY= event.clientY;
-
-        document.onmouseup= stopDrag;
-        document.onmousemove= drag;
-    }
-
-    function drag(event) {
-    event.preventDefault();
-
-    startX = mouseX - event.clientX;
-    startY = mouseY - event.clientY;
-
-    mouseX = event.clientX;
-    mouseY = event.clientY;
-
-    element.style.top = (element.offsetTop - startY) + "px";
-    element.style.left = (element.offsetLeft - startX) + "px";
-    }
-
-   function stopDrag() {
-    document.onmouseup= null;
-    document.onmousemove= null;
-   }
+    icon.onclick = function () {
+        win.style.display = "block";
+    };
 }
 
-   const missionLogIcon= document.getElementById("missionLogIcon");
-   const missionLogWindow= document.getElementById("missionLogWindow");
+function closeWindow(buttonId, windowId) {
 
-   missionLogIcon.onclick=function(){
-    missionLogWindow.style.display="block";
-   };
+    const btn = document.getElementById(buttonId);
+    const win = document.getElementById(windowId);
 
-   dragElement(missionLogWindow);
+    if (!btn || !win) return;
 
-   const missionLogClose= document.getElementById("missionLogClose");
+    btn.onclick = function () {
+        win.style.display = "none";
+    };
+}
 
-   missionLogClose.onclick= function() {
-    missionLogWindow.style.display="none"
-   };
+// ===============================
+// Apps
+// ===============================
 
-const missionControlIcon = document.getElementById("missionControlIcon");
-const missionControlWindow = document.getElementById("missionControlWindow");
-const missionControlClose = document.getElementById("missionControlClose");
+openWindow("missionLogIcon","missionLogWindow");
+closeWindow("missionLogClose","missionLogWindow");
 
-missionControlIcon.onclick = function () {
-    missionControlWindow.style.display = "block";
-};
+openWindow("missionControlIcon","missionControlWindow");
+closeWindow("missionControlClose","missionControlWindow");
 
-missionControlClose.onclick = function () {
-    missionControlWindow.style.display = "none";
-};
+openWindow("alienChaseIcon","alienChaseWindow");
+closeWindow("alienChaseClose","alienChaseWindow");
 
-dragElement(missionControlWindow);
+openWindow("rocketIcon","rocketWindow");
+closeWindow("rocketClose","rocketWindow");
 
-const alienChaseIcon= document.getElementById("alienChaseIcon");
-const alienChaseWindow= document.getElementById("alienChaseWindow");
-const alienChaseClose= document.getElementById("alienChaseClose");
+openWindow("notesIcon","notesWindow");
+closeWindow("notesClose","notesWindow");
 
-alienChaseIcon.onclick= function() {
-    alienChaseWindow.style.display="block";
-};
+openWindow("fileIcon","fileManagerWindow");
+closeWindow("fileClose","fileManagerWindow");
 
-alienChaseClose.onclick=function() {
-    alienChaseWindow.style.display="none";
-};
+// ===============================
+// Notes
+// ===============================
 
-dragElement(alienChaseWindow);
->>>>>>> 656e302 (Add Mission Control and Alien Chase window)
+const notes = document.getElementById("notesText");
+
+if (notes) {
+
+    notes.value = localStorage.getItem("notes") || "";
+
+    notes.oninput = function () {
+
+        localStorage.setItem("notes", notes.value);
+
+    };
+}
+
+// ===============================
+// Rocket Launch
+// ===============================
+
+const launchButton = document.getElementById("launchButton");
+
+if (launchButton) {
+
+    launchButton.onclick = function () {
+
+        const text = document.getElementById("launchText");
+        const rocket = document.getElementById("rocketEmoji");
+
+        rocket.style.transition = "none";
+        rocket.style.transform = "translateY(0px)";
+
+        text.textContent = "3...";
+
+        setTimeout(() => text.textContent = "2...",1000);
+
+        setTimeout(() => text.textContent = "1...",2000);
+
+        setTimeout(() => {
+
+            text.textContent = "🚀 Liftoff!";
+
+            rocket.style.transition = "transform 3s ease-in";
+            rocket.style.transform = "translateY(-650px)";
+
+        },3000);
+
+        setTimeout(() => {
+
+            text.textContent = "🛰️ Mission Successful!";
+
+        },6000);
+
+    };
+}

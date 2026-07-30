@@ -3,7 +3,9 @@
 <head>
     <title>Mission Possible OS</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+
 </head>
 
 <body style="
@@ -45,71 +47,36 @@ font-family: 'Pixelify Sans', sans-serif;">
         </span>
     </div>
 
-    <!-- Desktop app icons -->
-    <div id="desktopApps" style="
-    padding-top: 24px;
-    padding-left: 16px;
-    position: absolute;
-    top: 60px;
-    left: 0;">
+<!-- Desktop Icons -->
+<div id="desktopApps" style="
+position:absolute;
+top:85px;
+left:20px;
+display:flex;
+flex-direction:column;
+gap:18px;">
 
-        <!-- Mission Log icon -->
-        <div id="missionLogIcon" style="
-        text-align: center;
-        padding: 12px;
-        width: 100px;
-        cursor: pointer;
-        border-radius: 14px;
-        filter: drop-shadow(0 0 8px cyan);">
-
-            <div style="font-size: 52px;">📡</div>
-
-            <p style="
-            margin: 4px 0 0;
-            color: white;
-            font-size: 16px;">
-                Mission Log
-            </p>
-        </div>
-
-        <!-- Mission Control icon -->
-        <div id="missionControlIcon" style="
-        text-align: center;
-        padding: 12px;
-        width: 100px;
-        cursor: pointer;
-        border-radius: 14px;
-        filter: drop-shadow(0 0 8px cyan);">
-
-            <div style="font-size: 52px;">🛰️</div>
-
-            <p style="
-            margin: 4px 0 0;
-            color: white;
-            font-size: 16px;">
-                Mission Control
-            </p>
-        </div>
-
-    <!-- Alien Chase icon -->
-    <div id="alienChaseIcon" style="
-    text-align: center;
-    padding: 12px;
-    width: 100px;
-    cursor: pointer;
-    border-radius: 14px;
-    filter: drop-shadow(0 0 8px cyan);">
-
-    <div style="font-size: 52px;">👾</div>
-
-    <p style="
-    margin: 4px 0 0;
-    color: white;
-    font-size: 16px;">
-        Alien Chase
-    </p>
+    <div id="missionLogIcon" class="desktopIcon">
+        <div class="iconEmoji">📡</div>
+        <p>Mission Log</p>
     </div>
+
+    <div id="missionControlIcon" class="desktopIcon">
+        <div class="iconEmoji">🛰️</div>
+        <p>Mission Control</p>
     </div>
+
+    <div id="alienChaseIcon" class="desktopIcon">
+        <div class="iconEmoji">👾</div>
+        <p>Alien Chase</p>
+    </div>
+
+    <div id="rocketIcon" class="desktopIcon">
+        <div class="iconEmoji">🚀</div>
+        <p>Rocket Launch</p>
+    </div>
+
+</div>
 
     <!-- Welcome Window -->
     <div id="welcome" style="
@@ -270,7 +237,7 @@ font-family: 'Pixelify Sans', sans-serif;">
     height: 26px;
     border-radius: 50%;
     cursor: pointer;
-    font-size: 18px;">x</button>
+    font-size: 18px;">×</button>
     </div>
 
     <p>Catch the alien before it escapes!</p>
@@ -284,55 +251,44 @@ font-family: 'Pixelify Sans', sans-serif;">
 
     </div>
 
-    <!-- Welcome Window -->
-    <div id="welcome" style="
-    position: absolute;
-    top: 140px;
-    left: calc(50% - 180px);
-    width: 360px;
-    padding: 20px;
-    box-sizing: border-box;
-    background: rgba(0,0,40,0.65);
-    backdrop-filter: blur(10px);
-    border: 1px solid cyan;
-    border-radius: 14px;">
-    
-        <div id="welcomeheader" style="
-        cursor: grab;
-        user-select: none;
-        color: cyan;
-        font-size: 20px;
-        font-weight: bold;
-        margin-bottom: 14px;">
-            Welcome Window
-        </div>
+    <!-- Bottom Dock -->
 
-        <h2 style="color:lightblue;">Welcome Cadet!</h2>
+<div id="dock" style="
+position:fixed;
+bottom:18px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:28px;
+padding:14px 24px;
+background:rgba(0,0,40,.65);
+backdrop-filter:blur(12px);
+border:1px solid cyan;
+border-radius:18px;">
 
-        <p>
-            Welcome to Mission Possible! Explore the desktop,
-            play games, and complete astronaut challenges.
-        </p>
-
+    <div id="fileIcon" class="dockIcon">
+        📁
+        <p>Files</p>
     </div>
 
-    <footer style="
-    position: fixed;
-    bottom: 20px;
-    width: 100%;
-    text-align: center;">
+    <div id="notesIcon" class="dockIcon">
+        📝
+        <p>Notes</p>
+    </div>
 
-        <a href="https://www.nasa.gov/"
-        style="color: cyan; font-size: 20px;">
-            Explore NASA
-        </a>
-    </footer>
+    <div id="nasaIcon" class="dockIcon">
+        🌍
+        <p>NASA Hub</p>
+    </div>
 
-<<<<<<< HEAD
+    <div id="settingsIcon" class="dockIcon">
+        ⚙️
+        <p>Settings</p>
+    </div>
+
+</div>
+
     <script src="script.js"></script>
-=======
->>>>>>> 656e302 (Add Mission Control and Alien Chase window)
 
-    <script src="script.js"></script>
 </body>
 </html>
