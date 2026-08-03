@@ -55,27 +55,17 @@ NASA Hub provides quick access to official NASA resources, while Planet Explorer
 
 ### Desktop
 
-*(screenshot  after deployment.)*
+![Desktop](screenshots/desktop.png)
 
 ### Planet Explorer
 
-*(screenshot  after deployment.)*
-
----
-
-## 🚀 Running the Project
-
-1. Download or clone the repository.
-2. Open `index.html` in any modern web browser.
-3. Explore Mission Possible OS!
-
-No installation or additional setup is required.
-
----
+![Planet Explorer](screenshots/planet-explorer.png)
 
 ## 🌐 Live Demo
 
-*(GitHub Pages link after deployment.)*
+Visit the live project here:
+
+https://tanishga.github.io/Mission-Possible-OS/
 
 ---
 
