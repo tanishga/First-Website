@@ -40,11 +40,13 @@ font-family: 'Pixelify Sans', sans-serif;">
             Mission Possible OS
         </span>
 
-        <span id="clock" style="
-        color: white;
-        font-size: 22px;">
-            00:00
-        </span>
+        <div style="display:flex;gap:25px;align-items:center;">
+
+<span id="xpCounter">⭐ XP: 0</span>
+
+<span id="clock">00:00</span>
+
+</div>
     </div>
 
 <!-- Desktop Icons -->
@@ -76,7 +78,32 @@ gap:18px;">
         <p>Rocket Launch</p>
     </div>
 
+    <div id="whackAlienIcon" class="desktopIcon">
+        <div class="iconEmoji">👽</div>
+        <p>Whack Alien</p>
+    </div>
+
+    <div id="planetIcon" class="desktopIcon">
+    <div class="iconEmoji">🪐</div>
+    <p>Planet Explorer</p>
 </div>
+
+<div id="aboutIcon" class="desktopIcon"
+style="
+position:absolute;
+left:140px;
+top:10px;
+cursor:pointer;
+text-align:center;
+width:90px;
+">
+    ℹ️
+    <p>About</p>
+</div>
+
+
+</div>
+
 
     <!-- Welcome Window -->
     <div id="welcome" style="
@@ -204,52 +231,474 @@ gap:18px;">
 
     <!-- Alien Chase Window -->
 
-    <div id="alienChaseWindow" style="
-    display: none;
-    position: absolute;
-    top: 160px;
-    left: calc(50% - 210px);
-    padding: 20px;
-    width: 420px;
-    box-sizing: border-box;
-    background: rgba(0,0,40,0.78);
-    border-radius: 14px;
-    backdrop-filter: blur(10px);
-    border: 1px solid cyan;">
+    <div id="alienChaseWindow" class="window" style="
+display:none;
+position:absolute;
+top:120px;
+left:calc(50% - 230px);
+width:460px;
+padding:20px;
+box-sizing:border-box;">
 
-    <div style="
-    display: flex;
-    justify-content: space-between;
-    cursor: grab;
-    user-select: none;
-    color: cyan;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 14px;">
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px;">
 
-    <span>👾 Alien Chase</span>
+<h2 style="margin:0;color:cyan;">👾 Alien Chase</h2>
 
-    <button id="alienChaseClose" style="
-    background: transparent;
-    color: cyan;
-    border: 1px solid cyan;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 18px;">×</button>
-    </div>
+<button id="alienChaseClose" class="closeBtn">×</button>
 
-    <p>Catch the alien before it escapes!</p>
+</div>
 
-    <div id="alien" style="
-    font-size: 60px;
-    cursor: pointer;
-    margin: 30px 0;">👾</div>
+<p style="margin-bottom:10px;">
+Catch as many aliens as possible before time runs out!
+</p>
 
-    <p id="alienScore">Score: 0</p>
+<div style="
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+font-size:22px;">
 
-    </div>
+<span id="alienTimer">Time: 30</span>
+
+<span id="alienScore">Score: 0</span>
+
+</div>
+
+<div id="alienArea" style="
+position:relative;
+width:100%;
+height:320px;
+border:2px solid cyan;
+border-radius:14px;
+overflow:hidden;">
+
+<div id="alien" style="
+position:absolute;
+font-size:70px;
+left:120px;
+top:100px;
+cursor:pointer;
+user-select:none;">
+👾
+</div>
+
+</div>
+
+<div style="text-align:center;">
+
+<button id="alienRestart" style="
+display:none;
+margin-top:20px;
+padding:12px 26px;
+font-size:18px;
+font-family:'Pixelify Sans',sans-serif;
+border:none;
+border-radius:10px;
+background:cyan;
+color:#001030;
+cursor:pointer;">
+Play Again
+</button>
+
+</div>
+
+</div>
+
+<!-- Rocket Launch -->
+
+<div id="rocketWindow" class="window" style="
+display:none;
+position:absolute;
+top:80px;
+left:calc(50% - 250px);
+width: 350px;
+padding:20px;">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;">
+
+<h2 style="margin:0;color:cyan;">🚀 Mission Launch</h2>
+
+<button id="rocketClose" class="closeBtn">×</button>
+
+</div>
+
+<p id="rocketQuestion" style="
+font-size:22px;
+margin-top:20px;">
+Question
+</p>
+
+<div id="rocketOptions"></div>
+
+<div style="margin-top:20px;">
+
+<button id="launchButton" style="
+padding:12px 28px;
+font-size:18px;
+cursor:pointer;
+border:none;
+border-radius:10px;
+background:cyan;
+color:black;
+font-family:'Pixelify Sans',sans-serif;">
+Launch Mission
+</button>
+
+</div>
+
+<div id="rocketResult" style="
+margin-top:25px;
+font-size:24px;
+min-height:70px;">
+</div>
+
+</div>
+
+<!--Whack an Alien-->
+<div id="whackWindow" class="window" style="
+display: none;
+position: absolute;
+top: 90px;
+left: calc(50% - 220px);
+width: 440px;
+padding: 18px;">
+
+<div style="
+display: flex;
+justify-content: space-between;
+align-items: center;">
+
+<h2 style="margin: 0; color: cyan;">👽 Whack an Alien</h2>
+
+<button id="whackClose" class="closeBtn">×</button>
+</div>
+
+<p style="margin: 10px 0 15px;"> Click the alien before it disappears!</p>
+
+<div style="
+display: flex;
+justify-content: space-between;
+margin: 15px 0;
+font-size: 20px;">
+
+<span id="whackScore">Score: 0</span>
+
+<span id="whackTime">Time: 30</span>
+
+</div>
+
+<div id="whackBoard" class="whackBoard">
+
+<div class="hole"><div class="alien">👽</div></div>
+<div class="hole"><div class="alien">👽</div></div>
+<div class="hole"><div class="alien">👽</div></div>
+
+<div class="hole"><div class="alien">👽</div></div>
+<div class="hole"><div class="alien">👽</div></div>
+<div class="hole"><div class="alien">👽</div></div>
+
+<div class="hole"><div class="alien">👽</div></div>
+<div class="hole"><div class="alien">👽</div></div>
+<div class="hole"><div class="alien">👽</div></div>
+
+</div>
+
+<button id="whackRestart" style="
+display: none;
+margin-top: 18px;
+padding: 10px 20px;
+font-size: 18px;
+cursor: pointer;">Play Again</button>
+
+</div>
+
+<!-- NASA Hub -->
+
+<div id="nasaWindow" class="window" style="
+display:none;
+position:absolute;
+top:130px;
+left:calc(50% - 220px);
+width:440px;
+padding:20px;">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;">
+
+<h2 style="margin:0;color:cyan;">🌍 NASA Hub</h2>
+
+<button id="nasaClose" class="closeBtn">×</button>
+
+</div>
+
+<p style="margin-top:20px;">
+Choose a NASA resource.
+</p>
+
+<button id="openNASA" class="hubBtn">
+🚀 NASA Official Website
+</button>
+
+<button id="openAPOD" class="hubBtn">
+📸 Astronomy Picture of the Day
+</button>
+
+<button id="openISS" class="hubBtn">
+🛰 ISS Live Tracker
+</button>
+
+<button id="openEarth" class="hubBtn">
+🌎 Earth from Space
+</button>
+
+</div>
+
+<!-- Files -->
+
+<div id="fileManagerWindow" class="window" style="
+display:none;
+position:absolute;
+top:100px;
+left:calc(50% - 220px);
+width:440px;
+padding:20px;">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;">
+
+<h2 style="margin:0;color:cyan;">📁 Mission Files</h2>
+
+<button id="fileClose" class="closeBtn">×</button>
+
+</div>
+
+<div id="fileList" style="margin-top:20px;">
+
+<div class="file" onclick="openFile('mission')">
+📄 Mission_Brief.txt
+</div>
+
+<div class="file" onclick="openFile('crew')">
+👨‍🚀 Crew_Log.txt
+</div>
+
+<div class="file" onclick="openFile('earth')">
+🌍 Earth_Report.txt
+</div>
+
+<div class="file" onclick="openFile('mars')">
+🔴 Mars_Report.txt
+</div>
+
+</div>
+
+<div id="fileContent" style="
+margin-top:20px;
+padding:15px;
+border:1px solid cyan;
+border-radius:10px;
+min-height:140px;
+background:rgba(255,255,255,.05);">
+
+Select a file to view it.
+
+</div>
+
+</div>
+
+
+<!-- Planet Explorer -->
+
+<div id="planetWindow" class="window" style="
+display:none;
+position:absolute;
+top:90px;
+left:calc(50% - 250px);
+width:500px;
+padding:20px;">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;">
+
+<h2 style="margin:0;color:cyan;">🪐 Planet Explorer</h2>
+
+<button id="planetClose" class="closeBtn">×</button>
+
+</div>
+
+<p style="margin-top:15px;">
+Select a planet to learn about it.
+</p>
+
+<select id="planetSelect" style="
+width:100%;
+padding:12px;
+margin-top:15px;
+font-size:18px;
+font-family:'Pixelify Sans',sans-serif;
+background:rgba(0,0,40,.8);
+color:white;
+border:2px solid cyan;
+border-radius:10px;">
+
+<option value="">Choose a Planet</option>
+
+<option>Mercury</option>
+<option>Venus</option>
+<option>Earth</option>
+<option>Mars</option>
+<option>Jupiter</option>
+<option>Saturn</option>
+<option>Uranus</option>
+<option>Neptune</option>
+
+</select>
+
+<div id="planetInfo" style="
+margin-top:20px;
+line-height:1.8;">
+</div>
+
+</div>
+
+<div id="settingsWindow" class="window" style="
+display:none;
+position:absolute;
+top:130px;
+left:calc(50% - 190px);
+width:380px;
+padding:20px;">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;">
+
+<h2 style="margin:0;color:cyan;">⚙️ Settings</h2>
+
+<button id="settingsClose" class="closeBtn">×</button>
+
+</div>
+
+<p style="margin-top:20px;">Desktop Background</p>
+
+<button id="bg1" class="hubBtn">🌌 Purple Galaxy</button>
+
+<button id="bg2" class="hubBtn">🌍 Earth View</button>
+
+<button id="bg3" class="hubBtn">🌑 Moon Surface</button>
+
+<button id="resetXP" class="hubBtn">
+⭐ Reset XP
+</button>
+
+</div>
+
+<!-- Notes -->
+
+<div id="notesWindow" class="window" style="
+display:none;
+position:absolute;
+top:100px;
+left:calc(50% - 220px);
+width:440px;
+padding:20px;">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;">
+
+<h2 style="margin:0;color:cyan;">📝 Notes</h2>
+
+<button id="notesClose" class="closeBtn">×</button>
+
+</div>
+
+<textarea id="notesText"
+placeholder="Write your mission notes here..."
+style="
+margin-top:20px;
+width:100%;
+height:220px;
+resize:none;
+padding:12px;
+box-sizing:border-box;
+font-size:18px;
+font-family:'Pixelify Sans',sans-serif;
+background:rgba(255,255,255,.08);
+color:white;
+border:1px solid cyan;
+border-radius:10px;"></textarea>
+
+<div style="
+display:flex;
+gap:10px;
+margin-top:15px;">
+
+<button id="saveNotes" class="hubBtn">
+💾 Save
+</button>
+
+<button id="clearNotes" class="hubBtn">
+🗑 Clear
+</button>
+
+</div>
+
+</div>
+
+<!-- About -->
+
+<div id="aboutWindow" class="window" style="
+display:none;
+position:absolute;
+top:130px;
+left:calc(50% - 220px);
+width:440px;
+padding:20px;">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;">
+
+<h2 style="margin:0;color:cyan;">ℹ️ About Mission Possible OS</h2>
+
+<button id="aboutClose" class="closeBtn">×</button>
+
+</div>
+
+<div style="margin-top:20px;line-height:1.8;">
+
+<p>
+Mission Possible OS is a NASA-inspired web desktop built for Stardance using HTML, CSS, and JavaScript.
+</p>
+
+<p>
+Explore space, launch missions, play astronaut games, learn about planets, and complete challenges.
+</p>
+
+<p>
+👩‍🚀 Created by Tanishga Ravikumar Priya
+</p>
+
+</div>
+
+</div>
 
     <!-- Bottom Dock -->
 
@@ -292,3 +741,4 @@ border-radius:18px;">
 
 </body>
 </html>
+
